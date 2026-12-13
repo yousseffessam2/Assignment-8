@@ -1,0 +1,65 @@
+class Lecturer extends Employee {
+    private String specialization;
+    private int numberOfCourses;
+
+    public Lecturer(int employeeId, String name, double basicSalary,
+                    String specialization, int numberOfCourses) {
+        super(employeeId, name, basicSalary);
+        this.specialization = specialization;
+        this.numberOfCourses = numberOfCourses;
+    }
+
+    @Override
+    public double calculateSalary() {
+        return getBasicSalary() + numberOfCourses * 1000;
+    }
+
+    @Override
+    public void displayInfo() {
+        System.out.println("Lecturer Information:");
+        super.displayInfo();
+        System.out.println("Specialization: " + specialization);
+        System.out.println("Number of Courses: " + numberOfCourses);
+        System.out.println("Salary: " + calculateSalary());
+    }
+
+    @Override
+    public String toString() {
+        return "Lecturer: " + super.toString()
+                + ", Specialization: " + specialization
+                + ", Number of Courses: " + numberOfCourses;
+    }
+}
+
+class AdministrativeEmployee extends Employee {
+    private String department;
+    private int workingHours;
+
+    public AdministrativeEmployee(int employeeId, String name, double basicSalary,
+                                  String department, int workingHours) {
+        super(employeeId, name, basicSalary);
+        this.department = department;
+        this.workingHours = workingHours;
+    }
+
+    @Override
+    public double calculateSalary() {
+        return getBasicSalary() + workingHours * 50;
+    }
+
+    @Override
+    public void displayInfo() {
+        System.out.println("Administrative Employee Information:");
+        super.displayInfo();
+        System.out.println("Department: " + department);
+        System.out.println("Working Hours: " + workingHours);
+        System.out.println("Salary: " + calculateSalary());
+    }
+
+    @Override
+    public String toString() {
+        return "Administrative Employee: " + super.toString()
+                + ", Department: " + department
+                + ", Working Hours: " + workingHours;
+    }
+}
